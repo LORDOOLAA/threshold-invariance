@@ -12,23 +12,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Resolve the two preregistration commits by the prefixes fixed in their records.
 PREREG_COMMITS = {
     "prereg/threshold-94.md": "ccb964e7",
     "prereg/threshold-88.md": "3c8771d3",
 }
 SKIP_DIRS = {".git", ".hg", ".svn", "__pycache__", ".pytest_cache", ".mypy_cache"}
 
-# These inputs/artifacts are named in the repo's analysis/pre-registration sources
-# and in the paper's availability description, but are not committed in this tree.
+# Path patterns only. Local trace contents are not in the public checkout.
 KNOWN_MISSING = [
     ("ledger_stageA.jsonl", "Run ledger expected by the analysis scripts"),
     ("ledger_stageB.jsonl", "Run ledger expected by the analysis scripts"),
-    ("trace.npz (per-run files)", "Local trace inputs used to extract threshold crossings"),
+    ("**/trace.npz", "Local trace inputs used to extract threshold crossings"),
     ("analysis generator for manuscript Tables 2 to 4", "Claimed by section 10; no generator is present in this checkout"),
     ("standalone manuscript table data", "No separate table data files are present in this checkout"),
-    ("paper LaTeX source (path not specified in this checkout)", "Manuscript source referenced by the paper's availability statement"),
-    ("Stage A environment record (path not specified in this checkout)", "Environment record referenced by the paper's availability statement"),
+    ("paper LaTeX source", "Manuscript source referenced by the paper's availability statement; intentionally outside this repository"),
+    ("Stage A environment record", "Environment record referenced by the paper's availability statement"),
 ]
 
 
@@ -43,7 +41,8 @@ def git(root: Path, *args: str) -> str:
         errors="replace",
     )
     if result.returncode:
-        raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
+        command_text = " ".join(args)
+        raise RuntimeError(result.stderr.strip() or f"git {command_text} failed")
     return result.stdout
 
 
@@ -79,10 +78,6 @@ def introduced_by(root: Path, relpath: str) -> str:
                 f"Expected exactly one git commit beginning {expected} for {relpath}; found {len(matches)}"
             )
         return matches[0]
-
-    # The manifest script itself may be run before it has been committed.
-    if relpath == "analysis/bundle_hashes.py":
-        return "UNCOMMITTED (this manifest script)"
 
     history = git(
         root,
