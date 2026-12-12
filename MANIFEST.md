@@ -2,9 +2,9 @@
 
 Purpose: one inventory of every file the paper depends on, across `LORDOOLAA/threshold-invariance` and `LORDOOLAA/grokking-composite`, so a reader can check that what they cloned is what the numbers were computed from.
 
-Generated 2026-12-12 21:39 EET against these exact commits, each cloned fresh from `main`:
+Generated 2026-12-12 21:57 EET against these exact commits, each cloned fresh from `main`:
 
-- `threshold-invariance` at `ee73b505a53d3a6f944acaf32d09ae8a925806bd`
+- `threshold-invariance` at `eca4623be7e9c2f1627836bc665ad97665536b01`
 - This file was committed on top of that commit, so it is not listed in its own table.
 - `grokking-composite` at `87e2649f71fbb77b0bd66ba776fa65727fe0f486`
 
@@ -19,7 +19,7 @@ Regeneration: for `threshold-invariance`, `python analysis/bundle_hashes.py` giv
 | Repository | Path | Bytes | SHA-256 | Introduced by | Last changed by | Role |
 |---|---|---:|---|---|---|---|
 | threshold-invariance | `.gitattributes` | 13 | `d70441d335e93f8423c24af1fad4cd1a4113810dd41229bc65fe40b6f5e46508` | `b948b390` | `b948b390` | Marks *.npz as binary |
-| threshold-invariance | `CORRECTIONS.md` | 4858 | `469fdfa23eb4528ef82ccac262d3e7633cf592a74f73985194cc4ca0e0df26fc` | `6fb2a3e0` | `ee73b505` | Correction record: the 19:25 coverage entry and the entry on how that correction was made. The path was added by b9984893 (replacing the stray directory); the first entry dates from 6fb2a3e0, which git follows across the replacement |
+| threshold-invariance | `CORRECTIONS.md` | 5931 | `724094b566f9a43d02ff60d001158be0b007e817ab9af2e99239aa4d23093b27` | `6fb2a3e0` | `eca4623b` | Correction record: the 19:25 coverage entry, the entry on how that correction was made, and the entry recording that the coverage paragraph in the pre-registration was never actually corrected. The path was added by b9984893 (replacing the stray directory); the first entry dates from 6fb2a3e0, which git follows across the replacement |
 | threshold-invariance | `README.md` | 4427 | `34ed38f709d76ecdcc36e9bf8d56e620c1410d0d65438fc5a3e383101bea28dc` | `9d054663` | `222f94fe` | Reproduction instructions |
 | threshold-invariance | `analysis/analyze_width.py` | 6878 | `f80a22d3d179b8804975dfd866c322183e77eb4b0d3e22db811c98b9f4363623` | `ab61df3e` | `ab61df3e` | Width asymmetry, log-odds line fit per run (alternative estimator; fits no runs at its default r2 0.90) |
 | threshold-invariance | `analysis/analyze_width2.py` | 5173 | `0811c2e94f659a2be0e4e2c93251614b596e937a91d54c00d1997f7e553b3961` | `ab61df3e` | `ab61df3e` | Width asymmetry, grid-search fit; its --json-out file is the width-rows generator |
