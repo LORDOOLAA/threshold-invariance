@@ -2,9 +2,9 @@
 
 Purpose: one inventory of every file the paper depends on, across `LORDOOLAA/threshold-invariance` and `LORDOOLAA/grokking-composite`, so a reader can check that what they cloned is what the numbers were computed from.
 
-Generated 2026-12-12 21:29 EET against these exact commits, each cloned fresh from `main`:
+Generated 2026-12-12 21:39 EET against these exact commits, each cloned fresh from `main`:
 
-- `threshold-invariance` at `222f94fe3528f87e69b38a64602e2350c9b4a97c`
+- `threshold-invariance` at `ee73b505a53d3a6f944acaf32d09ae8a925806bd`
 - This file was committed on top of that commit, so it is not listed in its own table.
 - `grokking-composite` at `87e2649f71fbb77b0bd66ba776fa65727fe0f486`
 
@@ -19,7 +19,7 @@ Regeneration: for `threshold-invariance`, `python analysis/bundle_hashes.py` giv
 | Repository | Path | Bytes | SHA-256 | Introduced by | Last changed by | Role |
 |---|---|---:|---|---|---|---|
 | threshold-invariance | `.gitattributes` | 13 | `d70441d335e93f8423c24af1fad4cd1a4113810dd41229bc65fe40b6f5e46508` | `b948b390` | `b948b390` | Marks *.npz as binary |
-| threshold-invariance | `CORRECTIONS.md/CORRECTIONS.md` | 1736 | `fa8cceaaaa77fb0ea2a12831a4d36a403535afc482478ea41561b35a4d346e70` | `6fb2a3e0` | `6fb2a3e0` | Correction record. Stray: CORRECTIONS.md is a directory containing a file of the same name |
+| threshold-invariance | `CORRECTIONS.md` | 4858 | `469fdfa23eb4528ef82ccac262d3e7633cf592a74f73985194cc4ca0e0df26fc` | `6fb2a3e0` | `ee73b505` | Correction record: the 19:25 coverage entry and the entry on how that correction was made. The path was added by b9984893 (replacing the stray directory); the first entry dates from 6fb2a3e0, which git follows across the replacement |
 | threshold-invariance | `README.md` | 4427 | `34ed38f709d76ecdcc36e9bf8d56e620c1410d0d65438fc5a3e383101bea28dc` | `9d054663` | `222f94fe` | Reproduction instructions |
 | threshold-invariance | `analysis/analyze_width.py` | 6878 | `f80a22d3d179b8804975dfd866c322183e77eb4b0d3e22db811c98b9f4363623` | `ab61df3e` | `ab61df3e` | Width asymmetry, log-odds line fit per run (alternative estimator; fits no runs at its default r2 0.90) |
 | threshold-invariance | `analysis/analyze_width2.py` | 5173 | `0811c2e94f659a2be0e4e2c93251614b596e937a91d54c00d1997f7e553b3961` | `ab61df3e` | `ab61df3e` | Width asymmetry, grid-search fit; its --json-out file is the width-rows generator |
@@ -155,7 +155,7 @@ Resolved since `analysis/bundle_hashes.py` was written (its "missing" list is ou
 
 ## Housekeeping notes
 
-- `threshold-invariance/CORRECTIONS.md` is a directory containing `CORRECTIONS.md`.
+- `threshold-invariance/CORRECTIONS.md` was a stray directory (a failed upload) holding a file of the same name; commit `b9984893` replaced it with a real file.
 - `grokking-composite/code/__pycache__/` holds four compiled `.pyc` files and `paper/main.aux` and `main.log` are build artefacts, all committed.
 - `grokking-composite/data/ledger_stageD.jsonl` is not read by any script in `threshold-invariance`.
 - `prereg/threshold-94.md` was first added as another path and renamed; its content hash is unaffected.
