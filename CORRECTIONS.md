@@ -39,3 +39,11 @@ The repository does not record when the 94 percent measurement was run, so on it
 
 The same timestamps bear on the interval between the prediction and the measurement, which is the question a reader will actually ask. The repository establishes that the prediction was committed at 16:50:57Z. The run that produced the 94 percent result is the message recorded at 18:52:47 EET, one minute fifty seconds later. The order of the two is what those records show, and the interval is very short. The two timestamps come from different systems and therefore different clocks, so a margin of under two minutes should be read with that in mind; the six to thirteen minute margin on the replacement does not depend on it. The paper states the interval as short rather than treating it as insulation.
 
+## 12 December 2026, 21:57 EET: the coverage paragraph in the pre-registration was never actually corrected
+
+Both entries above can be read as saying the coverage sentence in `prereg/threshold-94.md` now reads correctly. It does not. The file at HEAD still says "Coverage is 15 of the 20 moduli, 4 primes and 11 composites", and it still lists 125 among the moduli that carry no usable traces.
+
+The replacement made at 18:59 changed "three untraced" to "five untraced" and left the count at 15, which is the opposite of the correction the first entry describes. The correct statement is that 16 of the 20 moduli are represented, four primes and twelve composites, with 125 present but thin at eight runs and 121, 135, 138 and 143 absent. That is what the refit sample shows, and it is what the paper says.
+
+The pre-registration is left as it stands rather than edited a third time, because editing a document that carries a timestamp is the thing this file exists to prevent. A reader should take the coverage figure from this entry rather than from the pre-registration.
+
