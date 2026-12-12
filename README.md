@@ -13,8 +13,10 @@ Run order:
 1. `analysis/gc_threshold_refit.py` builds the level table: the five exponents (alpha, nu, g, a, b) at each threshold, the per-run crossing epochs, the class shift and its ratio. It checks the crossing epochs it reads from the traces against the ones the ledger records at 98 and 99 percent, and stops if they agree on less than 99 percent of comparisons.
 2. `analysis/gc_threshold_94.py` and `analysis/gc_threshold_92.py` are the same refit with the held-out level added to `TH`. They produce the 94 percent and 92 percent held-out levels.
 3. `analysis/analyze_width.py` and `analysis/analyze_width2.py` produce the width asymmetry. Both fit a sigmoid in log-step to each run's per-epoch accuracy curve and extract a centre and a width per curve; `analyze_width2.py` does the same fit by grid search over the whole curve at 0.70, 0.95 and 0.99.
-4. `analysis/pairs.py` produces the paired contrasts and the leave-one-modulus-out table.
-5. `analysis/gc_boot2.py` produces the two-level bootstrap.
+   `analyze_width.py` (the log-odds fit) is the alternative estimator to `analyze_width2.py` (the grid-search fit). On these curves it reaches at most r2 0.88, with a median of 0.67, so at its default `--min-r2 0.90` it fits no runs and prints "no fittable runs". That is why the paper reports the grid-search fit, and discloses the log-odds width ratio of about 1.10 as a qualification. Running the other script gives a different number, not an error.
+4. `analysis/width_ratio_boot.py` puts a cell-level bootstrap interval on the composite/prime width ratio and on the unexplained fraction 1 - W/S. Run `analysis/analyze_width2.py` first with `--json-out`, from the directory that holds `traces/`: `python analysis/analyze_width2.py . --json-out width2_rows.json`. Then run `python analysis/width_ratio_boot.py width2_rows.json` (the argument defaults to `width2_rows.json` in the working directory). The script also reads `ledger_stageA.jsonl`, `ledger_stageB.jsonl` and `gc_threshold_refit.py` from the working directory, and it opens the latter by bare name, so copy `analysis/gc_threshold_refit.py` into the directory you run it from. It runs the refit's own `main()` unchanged to get the shift sample. It resamples cells (modulus, width pair), 1,000 resamples, seed 0.
+5. `analysis/pairs.py` produces the paired contrasts and the leave-one-modulus-out table.
+6. `analysis/gc_boot2.py` produces the two-level bootstrap.
 
 Inputs:
 
