@@ -2,9 +2,9 @@
 
 Purpose: one inventory of every file the paper depends on, across `LORDOOLAA/threshold-invariance` and `LORDOOLAA/grokking-composite`, so a reader can check that what they cloned is what the numbers were computed from.
 
-Generated 2026-12-12 22:04 EET against these exact commits, each cloned fresh from `main`:
+Generated 2026-12-12 22:11 EET against these exact commits, each cloned fresh from `main`:
 
-- `threshold-invariance` at `a7aa188cf89faa2803b21d4f871465c4c70434e9`
+- `threshold-invariance` at `69c5a667f063bd1b3444828a6dbfa4caad110e31`
 - This file was committed on top of that commit, so it is not listed in its own table.
 - `grokking-composite` at `87e2649f71fbb77b0bd66ba776fa65727fe0f486`
 
@@ -20,7 +20,7 @@ Regeneration: for `threshold-invariance`, `python analysis/bundle_hashes.py` giv
 |---|---|---:|---|---|---|---|
 | threshold-invariance | `.gitattributes` | 13 | `d70441d335e93f8423c24af1fad4cd1a4113810dd41229bc65fe40b6f5e46508` | `b948b390` | `b948b390` | Marks *.npz as binary |
 | threshold-invariance | `CORRECTIONS.md` | 5931 | `724094b566f9a43d02ff60d001158be0b007e817ab9af2e99239aa4d23093b27` | `6fb2a3e0` | `eca4623b` | Correction record: the 19:25 coverage entry, the entry on how that correction was made, and the entry recording that the coverage paragraph in the pre-registration was never actually corrected. The path was added by b9984893 (replacing the stray directory); the first entry dates from 6fb2a3e0, which git follows across the replacement |
-| threshold-invariance | `README.md` | 6017 | `5f41cbf0a31353a9a2bfea0f4c2918c82b7c87168a06a04756d51a418b533d5e` | `9d054663` | `a7aa188c` | Reproduction instructions |
+| threshold-invariance | `README.md` | 7145 | `49cc3cbe3f5be2e3d077a46c015e19d9994ee7d206d5b78fd783fa5da15a3bb0` | `9d054663` | `69c5a667` | Reproduction instructions |
 | threshold-invariance | `analysis/analyze_width.py` | 6878 | `f80a22d3d179b8804975dfd866c322183e77eb4b0d3e22db811c98b9f4363623` | `ab61df3e` | `ab61df3e` | Width asymmetry, log-odds line fit per run (alternative estimator; fits no runs at its default r2 0.90) |
 | threshold-invariance | `analysis/analyze_width2.py` | 5173 | `0811c2e94f659a2be0e4e2c93251614b596e937a91d54c00d1997f7e553b3961` | `ab61df3e` | `ab61df3e` | Width asymmetry, grid-search fit; its --json-out file is the width-rows generator |
 | threshold-invariance | `analysis/bundle_hashes.py` | 4868 | `9f73b3ab3364db69d42b814f71f214fc9c3f43b041b33161b3f87ee0a65a618c` | `3f774f20` | `c96ca7c8` | Per-repository SHA-256 inventory for this repository |
@@ -28,6 +28,7 @@ Regeneration: for `threshold-invariance`, `python analysis/bundle_hashes.py` giv
 | threshold-invariance | `analysis/gc_threshold_92.py` | 6489 | `be9ffc552bbddae6f6bc58c9840b73ea611869769a4a2a0eb0e34b3c51f19002` | `ab61df3e` | `ab61df3e` | Same refit with the held-out 92 percent level (TH has 70,85,90,98,99,92) |
 | threshold-invariance | `analysis/gc_threshold_94.py` | 6492 | `5eea6f01bca928110c12963eda1bc355fb5e3be3ba22033292f824b80882c799` | `ab61df3e` | `ab61df3e` | Same refit with the held-out 94 percent level added to TH |
 | threshold-invariance | `analysis/gc_threshold_refit.py` | 6484 | `f63a6a3e4eff74f7987c2fde99fe47c32c1582d3e821d09c46c030efff98fd55` | `ab61df3e` | `ab61df3e` | Six-level (70,85,90,95,98,99) threshold table: exponents alpha, nu, g, a, b per level, class shifts and ratio |
+| threshold-invariance | `analysis/gc_trainval_split.py` | 6618 | `a87947433d15d4d5b387233ede455159af98f4ca02bec059956d46c4ef5ad383` | `69c5a667` | `69c5a667` | Split of the movement in g between the fitting curve and the generalisation gap, on the refit's own sample and fit; the gap is the per-run difference of the base-ten crossing epochs, so the fitted coefficient splits exactly |
 | threshold-invariance | `analysis/pairs.py` | 5742 | `3aa2abec650106052b458ab19327d5ef0f1bc0680032072c790c92693dabb994` | `921f3bd7` | `ced609a6` | Paired contrasts and leave-one-modulus-out |
 | threshold-invariance | `analysis/width_by_threshold.py` | 5644 | `1c1782cae3444ec6f87c03773728287ac807ae3007cfc27db3a490341ea34206` | `a7aa188c` | `a7aa188c` | Span sensitivity of the unexplained fraction F = 1 - W/S over cumulative spans from 70 percent, and its non-monotonicity in the endpoint; reads width2_rows.json and runs the refit for the crossing matrix |
 | threshold-invariance | `analysis/width_ratio_boot.py` | 2564 | `c1622a1f5455162ca60144e36ad7609321eae33af83cebb5927033f1eb5182d4` | `222f94fe` | `222f94fe` | Cell-level bootstrap for the width ratio and the unexplained fraction; reads width2_rows.json |
@@ -147,7 +148,7 @@ Checked against the contents of both repositories at the commits above.
 | Paper draft with the threshold-invariance results (sections 6 and 10) | NOT PRESENT | Intentionally not in either repository. `grokking-composite/paper/main.tex` is the earlier paper and does not contain these results. |
 | Generator for the threshold-invariance manuscript Tables 2 to 4 | NOT VERIFIED | `analysis/bundle_hashes.py` records it as missing. `grokking-composite/code/` generates the earlier paper's tables (`keff.py` for t2 and t7, `mktables.py`, `sens.py`). Whether any of that produces the draft's Tables 2 to 4 could not be checked without the draft. |
 | Standalone table data for the draft | NOT PRESENT | No separate table data files in either repository. |
-| Output of `gc_threshold_refit.py`, `gc_threshold_94.py`, `gc_threshold_92.py`, `analyze_width2.py` (width rows), `pairs.py`, `gc_boot2.py` | NOT STORED | The scripts print to the terminal or write on request; no run output is committed. They are regenerated by running them (see README). |
+| Output of `gc_threshold_refit.py`, `gc_threshold_94.py`, `gc_threshold_92.py`, `analyze_width2.py` (width rows), `pairs.py`, `gc_boot2.py`, `gc_trainval_split.py` | NOT STORED | The scripts print to the terminal or write on request; no run output is committed. They are regenerated by running them (see README). |
 | `width2_rows.json` | NOT STORED | Produced by `python analysis/analyze_width2.py . --json-out width2_rows.json`; input to `width_ratio_boot.py`. |
 | `matched_onset_check.py` | NOT PRESENT | Exploratory, not cited, deliberately not published. |
 | `gc_threshold_refit.py` reachable as `gc_threshold_refit.py` from the working directory | NOTE | `width_ratio_boot.py` opens it by bare name; copy it from `analysis/` into the working directory. |
