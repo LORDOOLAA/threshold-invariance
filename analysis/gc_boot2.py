@@ -112,7 +112,7 @@ def main():
             for nm in M:
                 A=np.zeros_like(XtX[nm][0]);bb=np.zeros(Xs[nm].shape[1])
                 for c,wt in w.items():
-                    A+=XtX[nm][c]*wt.sum()
+                    A+=XtX[nm][c]*(wt.sum()/len(idx[c]))
                     bb+=Xs[nm][idx[c]].T@(Y[k][idx[c]]*wt)
                 try: bo[(k,nm)][b]=np.linalg.solve(A,bb)
                 except Exception: bo[(k,nm)][b]=np.linalg.lstsq(A,bb,rcond=None)[0]
