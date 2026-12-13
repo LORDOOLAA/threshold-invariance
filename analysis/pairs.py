@@ -1,6 +1,6 @@
 import json,math,os,sys
 import numpy as np
-TH=(70,85,90,94,95,98,99)
+TH=(70,85,90,95,98,99)
 def ip(x): return x>1 and all(x%q for q in range(2,int(math.sqrt(x))+1))
 def prm(n,d): return 32*d*d+(2*n+9)*d
 def fc(a,t):
@@ -48,7 +48,7 @@ def load(fs):
     return R
 M={'A':('ld',),'W':('ld','ln','c'),'S':('ln','lp'),'N':('ln','c')}
 EX=(('alpha','A',1),('nu','W',2),('g','W',3),('a','S',1),('b','S',2))
-PAIRS=[(70,85),(85,90),(90,94),(94,95),(95,98),(98,99),(70,99)]
+PAIRS=[(70,85),(85,90),(90,95),(95,98),(98,99),(70,99)]
 def main():
     fs=find()
     if not fs:
