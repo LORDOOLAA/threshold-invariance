@@ -35,3 +35,5 @@ Inputs:
 Where the scripts look:
 
 `gc_threshold_refit.py`, `gc_threshold_94.py`, `gc_threshold_92.py`, `pairs.py` and `gc_boot2.py` look for validation traces under `C:\Research Paper` first and fall back to the current working directory only if that search finds no validation traces. On another machine, run them from a directory that contains the traces. The intended path is to clone this repository and `LORDOOLAA/grokking-composite`, copy or symlink `ledger_stageA.jsonl` and `ledger_stageB.jsonl` from the latter's `data/` into the root of this repository, and run the scripts from that root, where `traces/` is found by the current-directory fallback. They look for the ledgers under `C:\Users\DELL\Downloads\gc`, then `C:\Research Paper`, then the current directory, and use the first of those that has them.
+
+Keep `traces/` as a real directory, not a symlink: `pairs.py` and `gc_boot2.py` use `os.walk`, which does not follow symlinked directories.
