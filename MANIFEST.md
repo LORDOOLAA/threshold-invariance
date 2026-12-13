@@ -2,9 +2,9 @@
 
 Purpose: one inventory of every file the paper depends on, across `LORDOOLAA/threshold-invariance` and `LORDOOLAA/grokking-composite`, so a reader can check that what they cloned is what the numbers were computed from.
 
-Generated 2026-12-13 17:52 EET against these exact commits, each cloned fresh from `main`:
+Generated 2026-12-13 18:04 EET against these exact commits, each cloned fresh from `main`:
 
-- `threshold-invariance` at `f827c6a300775c4bc21be7385263fc1296b6c55e`
+- `threshold-invariance` at `7c17f09699836a96a714d736971746777a1df262`
 - This file was committed on top of that commit, so it is not listed in its own table.
 - `grokking-composite` at `87e2649f71fbb77b0bd66ba776fa65727fe0f486`
 
@@ -19,11 +19,12 @@ Regeneration: for `threshold-invariance`, `python analysis/bundle_hashes.py` giv
 | Repository | Path | Bytes | SHA-256 | Introduced by | Last changed by | Role |
 |---|---|---:|---|---|---|---|
 | threshold-invariance | `.gitattributes` | 13 | `d70441d335e93f8423c24af1fad4cd1a4113810dd41229bc65fe40b6f5e46508` | `b948b390` | `b948b390` | Marks *.npz as binary |
-| threshold-invariance | `CORRECTIONS.md` | 5931 | `724094b566f9a43d02ff60d001158be0b007e817ab9af2e99239aa4d23093b27` | `6fb2a3e0` | `eca4623b` | Correction record: the 19:25 coverage entry, the entry on how that correction was made, and the entry recording that the coverage paragraph in the pre-registration was never actually corrected. The path was added by b9984893 (replacing the stray directory); the first entry dates from 6fb2a3e0, which git follows across the replacement |
-| threshold-invariance | `README.md` | 9770 | `86d4de84d7e217b0a92f2d2fde67c14f542330672fc779c633e68d15d102544e` | `9d054663` | `f827c6a3` | Reproduction instructions |
+| threshold-invariance | `CORRECTIONS.md` | 9227 | `701834903b943b315bc48260743cb6412682c8f8a5457737a42940f3f521b0f5` | `6fb2a3e0` | `7c17f096` | Correction record: the 19:25 coverage entry, the entry on how that correction was made, and the entry recording that the coverage paragraph in the pre-registration was never actually corrected. The path was added by b9984893 (replacing the stray directory); the first entry dates from 6fb2a3e0, which git follows across the replacement; and the 13 December entry recording that the Appendix A descriptor sentence is wrong for mean log transition width |
+| threshold-invariance | `README.md` | 10535 | `efbfbfee38c44d1fc568be8218bb8ad832c43101329548f42e2f3ad48759667b` | `9d054663` | `7c17f096` | Reproduction instructions |
 | threshold-invariance | `analysis/analyze_width.py` | 6878 | `f80a22d3d179b8804975dfd866c322183e77eb4b0d3e22db811c98b9f4363623` | `ab61df3e` | `ab61df3e` | Width asymmetry, log-odds line fit per run (alternative estimator; fits no runs at its default r2 0.90) |
 | threshold-invariance | `analysis/analyze_width2.py` | 5173 | `0811c2e94f659a2be0e4e2c93251614b596e937a91d54c00d1997f7e553b3961` | `ab61df3e` | `ab61df3e` | Width asymmetry, grid-search fit; its --json-out file is the width-rows generator |
 | threshold-invariance | `analysis/bundle_hashes.py` | 4868 | `9f73b3ab3364db69d42b814f71f214fc9c3f43b041b33161b3f87ee0a65a618c` | `3f774f20` | `c96ca7c8` | Per-repository SHA-256 inventory for this repository |
+| threshold-invariance | `analysis/descriptor_correlations.py` | 5833 | `0639aa692d47c6a3acd1eafd84e44a34bd7dfcdd9df9605a21ea2c3aea67e147` | `7c17f096` | `7c17f096` | Descriptor correlations of Appendix A: the per-modulus 70 to 99 percent shift, five descriptors, Spearman rank correlations over the twelve composites and a permutation test over the moduli; mean log transition width survives at rho +0.748, p 0.008, which CORRECTIONS.md records |
 | threshold-invariance | `analysis/gc_boot2.py` | 5302 | `e428c64ebec7be01ba48f5910c07616f62443a71b76a2e691e565f95a6977db3` | `921f3bd7` | `a71f4014` | Two-level bootstrap |
 | threshold-invariance | `analysis/gc_threshold_88.py` | 7581 | `ab7d0084583484ea2db6b52953f32e7273c0c2160d995d31057ab4f550194c59` | `7650fcde` | `7650fcde` | Same refit with the held-out 88 percent level (TH has 70,85,88,90,95,98,99); fits each exponent on the logit of the level over 70,85,95,98,99 and scores the measured exponents against the intervals in prereg/threshold-88.md |
 | threshold-invariance | `analysis/gc_threshold_92.py` | 6489 | `be9ffc552bbddae6f6bc58c9840b73ea611869769a4a2a0eb0e34b3c51f19002` | `ab61df3e` | `ab61df3e` | Same refit with the held-out 92 percent level (TH has 70,85,90,98,99,92) |
@@ -153,6 +154,7 @@ Checked against the contents of both repositories at the commits above.
 | Standalone table data for the draft | NOT PRESENT | No separate table data files in either repository. |
 | Output of `gc_threshold_refit.py`, `gc_threshold_94.py`, `gc_threshold_92.py`, `analyze_width2.py` (width rows), `pairs.py`, `gc_boot2.py`, `gc_trainval_split.py`, `gc_threshold_88.py` | NOT STORED | The scripts print to the terminal or write on request; no run output is committed. They are regenerated by running them (see README). |
 | `width2_rows.json` | NOT STORED | Produced by `python analysis/analyze_width2.py . --json-out width2_rows.json`; input to `width_ratio_boot.py`. |
+| Original descriptor-correlation script behind Appendix A | NOT PRESENT | Never published. `analysis/descriptor_correlations.py` is a reimplementation from the appendix's own description of the shift and the descriptors, not that script |
 | Original prediction-interval implementation behind the frozen intervals | NOT PRESENT | The frozen intervals in the two later pre-registrations were produced by code in neither repository. `analysis/prediction_interval.py` is a reconstruction from the wording of those pre-registrations, not that code: it reproduces every pre-registered point prediction and gives half-width ratios of 1.03 to 1.16 against the frozen intervals, where the paper discloses 1.08 to 1.32 |
 | `matched_onset_check.py` | NOT PRESENT | Exploratory, not cited, deliberately not published. |
 | `gc_threshold_refit.py` reachable as `gc_threshold_refit.py` from the working directory | NOTE | `width_ratio_boot.py` opens it by bare name; copy it from `analysis/` into the working directory. |
