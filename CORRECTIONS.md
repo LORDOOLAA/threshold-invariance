@@ -67,14 +67,16 @@ moduli (100,000 permutations, seed 0, two-sided). On this sample:
 | number of prime factors with multiplicity | +0.252 | 0.434 |
 | largest prime factor | -0.025 | 0.942 |
 | phi over n | -0.217 | 0.502 |
-| mean log transition width | +0.748 | 0.008 |
+| mean log transition width | +0.748 | 0.007 |
 
-Four of the five do not survive. Mean log transition width survives at rho +0.748, p 0.008.
+Four of the five do not survive. Mean log transition width survives at rho +0.748, p 0.007 with the
+script's default 100,000 permutations (0.008 at 20,000), which is the same finding either way.
 
 This is not an artefact of one implementation choice. Five variants of the width quantity were tried: the mean
 of log10 of the grid-search transition width over every fitted run, the same over only the runs that enter the
 shift, log10 of the mean width, the mean width itself, and the median log width. The correlation holds at rho
-+0.726 to +0.748 with p 0.008 to 0.010 in all five, and every width row in `width2_rows.json` already passes the
++0.726 to +0.748 with p 0.008 to 0.010 in all five (20,000 permutations each; the script's default 100,000 gives
+p 0.007 to 0.009), and every width row in `width2_rows.json` already passes the
 paper's own r2 0.85 floor (the range is 0.863 to 0.999), so the floor does not select a different set.
 
 A sixteen-moduli reading is not the one the sentence is about, and it would be misleading. For a prime modulus
@@ -89,7 +91,7 @@ that same quantity showing up again rather than a competing explanation. What it
 cannot say no descriptor predicts which composite is late: width does, and the appendix should say so.
 
 What changes: the Appendix A sentence becomes four of the five not surviving, with mean log transition width
-surviving at rho +0.748, p 0.008. The draft text is being changed separately. No number in the tables, no
+surviving at rho +0.748, p 0.007. The draft text is being changed separately. No number in the tables, no
 verdict, and no pre-registration changes.
 
 The original descriptor script was never published, so this entry rests on a reimplementation from the
