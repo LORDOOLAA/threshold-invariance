@@ -47,3 +47,51 @@ The replacement made at 18:59 changed "three untraced" to "five untraced" and le
 
 The pre-registration is left as it stands rather than edited a third time, because editing a document that carries a timestamp is the thing this file exists to prevent. A reader should take the coverage figure from this entry rather than from the pre-registration.
 
+
+## 13 December 2026, 18:02 EET: the Appendix A descriptor sentence is wrong for mean log transition width
+
+Appendix A of the draft says the per-modulus crossing shift "correlates with divisor count, with the number of
+prime factors, with the largest prime factor, with phi over n and with mean log width, and none of those five
+rank correlations survives a permutation test over the moduli". That is right for the first four and wrong for
+the fifth.
+
+`analysis/descriptor_correlations.py`, published in this commit, computes the shift the way Appendix A defines
+it (mean over complete validation runs of log10 of the epoch at 99 percent minus the same at 70 percent), the
+five descriptors, the Spearman rank correlation over the twelve composites, and a permutation test over the
+moduli (100,000 permutations, seed 0, two-sided). On this sample:
+
+| descriptor | rho | p |
+|---|---:|---:|
+| divisor count | +0.458 | 0.135 |
+| number of distinct prime factors | +0.351 | 0.267 |
+| number of prime factors with multiplicity | +0.252 | 0.434 |
+| largest prime factor | -0.025 | 0.942 |
+| phi over n | -0.217 | 0.502 |
+| mean log transition width | +0.748 | 0.008 |
+
+Four of the five do not survive. Mean log transition width survives at rho +0.748, p 0.008.
+
+This is not an artefact of one implementation choice. Five variants of the width quantity were tried: the mean
+of log10 of the grid-search transition width over every fitted run, the same over only the runs that enter the
+shift, log10 of the mean width, the mean width itself, and the median log width. The correlation holds at rho
++0.726 to +0.748 with p 0.008 to 0.010 in all five, and every width row in `width2_rows.json` already passes the
+paper's own r2 0.85 floor (the range is 0.863 to 0.999), so the floor does not select a different set.
+
+A sixteen-moduli reading is not the one the sentence is about, and it would be misleading. For a prime modulus
+the divisor count is 2, the largest prime factor is the modulus itself and phi over n is near 1, so correlating
+against the shift across all sixteen moduli mostly re-measures the prime-composite separation. Over the sixteen
+all five descriptors come out significant, at p between 0.0004 and 0.018, which is that separation reappearing
+rather than a finding about composites. The appendix sentence is explicitly about the twelve composites.
+
+The surviving correlation is not a problem for the paper. Section 6 already reports that the fitted transition
+width accounts for about three quarters of the class difference, so a width correlation inside the composites is
+that same quantity showing up again rather than a competing explanation. What it does mean is that the appendix
+cannot say no descriptor predicts which composite is late: width does, and the appendix should say so.
+
+What changes: the Appendix A sentence becomes four of the five not surviving, with mean log transition width
+surviving at rho +0.748, p 0.008. The draft text is being changed separately. No number in the tables, no
+verdict, and no pre-registration changes.
+
+The original descriptor script was never published, so this entry rests on a reimplementation from the
+appendix's own description. If the original used a different width quantity, the correlation above is the
+quantity to compare it against.
